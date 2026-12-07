@@ -1,0 +1,19 @@
+AI LOG — Project #2: Campus AV & Equipment Loans
+Tool: Claude (Anthropic), via claude.ai
+
+--- Entry 1 | Dec 7 | Planning ---
+Prompt:   Provided the project brief, procedure doc, tracker spreadsheet, and 9 course
+          demos. Asked for help organizing the build steps, adapting course demos
+          rather than writing code from scratch.
+Response: Requirement-to-demo mapping, draft data model (single status flow,
+          timestamps instead of Y/N columns, tracking code, decision reason),
+          and a build schedule.
+Review:   Read through the data model against the spreadsheet. Asked for clarification
+          on recurring bookings and decided to leave them out of scope. Settled on
+          logging per feature/bug instead of per message.
+
+--- Entry 2 | Dec 7 | Project setup ---
+Prompt:   Asked for create-next-app setup matching the course demos.
+Response: create-next-app command (TypeScript, App Router, no Tailwind) and dependencies.
+Review:   npm rejects capital letters, so I named the project iot_project_2.
+          Confirmed the dev server runs.
