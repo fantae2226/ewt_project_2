@@ -115,3 +115,17 @@ Review:   Approved all four extensions. Approved the overdue section because it
           with the brief. Rewrote LoanRequestWithItem using "extends" instead of "&",
           and kept it separate from LoanRequest. Tested approving, denying with and
           without a reason, and the conflict warning on overlapping requests.
+
+--- Entry 9 | Dec 8 | Depot page, shared refresh helper, sample seed data ---
+Prompt:   Asked Claude to justify additions beyond the course examples when
+          building the Depot page.
+Response: Moving refreshPages into lib/refresh.ts so the Coordinator and Depot
+          actions share one revalidation function (following the brief's lib/
+          settings hint); six sample loan requests in setup.js modelled on
+          spreadsheet rows, with dates relative to the day setup runs, so the
+          overdue list and conflict warning can be demonstrated. Advised against
+          blocking pickups outside the requested dates, since the spreadsheet
+          shows late pickups being allowed.
+Review:   Approved both. Re-ran setup to confirm the samples load. Tested the full
+          lifecycle: approved a request, marked it picked up and returned at the
+          Depot, and confirmed all four dates on its status page.

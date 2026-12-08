@@ -2,9 +2,23 @@ import { openDB } from "@/lib/db";
 import { LoanRequest, LoanRequestWithItem } from "@/lib/types";
 import { RequestDetails } from "@/components/RequestDetails";
 import { approveRequest, denyRequest } from "./actions";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../api/auth/[...nextauth]/route";
+import Link from "next/link";
 import styles from "./styles.module.css";
 
 export default async function CoordinatorPage(){
+
+    const session = await getServerSession(authOptions);
+    if(!session || session.user.role !== "coordinator") {
+        return (
+            <div style={{ textAlign: "center", marginTop: "3rem" }}>
+                <h2>Access Denied</h2>
+                <p>You must be logged in as the Coordinator to view this page.</p>
+                <Link href="/login">Go to Login</Link>
+            </div>
+        );
+    }
 
     const db = await openDB();
 

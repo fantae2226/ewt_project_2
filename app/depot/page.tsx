@@ -2,9 +2,24 @@ import { openDB } from "@/lib/db";
 import { LoanRequestWithItem } from "@/lib/types";
 import { RequestDetails } from "@/components/RequestDetails";
 import { markPickedUp, markReturned } from "./actions";
+import { getServerSession } from "next-auth";
+import { authOptions } from "../api/auth/[...nextauth]/route";
+import Link from "next/link";
 import styles from "./styles.module.css";
 
 export default async function DepotPage(){
+    const session = await getServerSession(authOptions);
+
+    if (!session || session.user.role !== "depot") {
+        return (
+            <div style={{ textAlign: "center", marginTop: "3rem" }}>
+                <h2>Access Denied</h2>
+                <p>You must be logged in as Depot Staff to view this page.</p>
+                <Link href="/login">Go to Login</Link>
+            </div>
+        );
+    }
+    
     const db = await openDB();
 
     const readyForPickup: LoanRequestWithItem[] = await db.all(
