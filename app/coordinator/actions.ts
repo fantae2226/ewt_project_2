@@ -1,17 +1,8 @@
 'use server'
 
-import { revalidatePath } from "next/cache";
 import { openDB } from "@/lib/db";
+import { refreshPages } from "@/lib/refresh";
 
-//refresh every page that shows this request
-async function refreshPages(id: number){
-    const db = await openDB();
-    const request = await db.get("SELECT tracking_code FROM loan_requests WHERE id = ?", [id]);
-
-    revalidatePath("/coordinator");
-    revalidatePath("/depot");
-    revalidatePath(`/status/${request.tracking_code}`);
-}
 
 export async function approveRequest(id: number){
     const db = await openDB();

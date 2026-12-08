@@ -4,6 +4,7 @@
 const sqlite3 = require('sqlite3').verbose();
 const sqlite = require("sqlite");
 const bcrypt = require("bcrypt");
+const { randomUUID } = require("crypto");
 
 async function setup()
 {
@@ -86,6 +87,42 @@ async function setup()
 
   for (const item of equipment) {
     await db.run("INSERT INTO equipment (name, category, description) VALUES (?, ?, ?)", item);
+  }
+
+  // Sample requests based on rows from the tracker spreadsheet, so every section of the
+  // app has something to show right after setup. Dates are relative to today
+  // (e.g. "-3 days"), so the overdue and upcoming loans stay correct whenever this runs.
+  // [equipment_id, name, email, department, purpose, needed_from, needed_until,
+  //  status, decision_reason, created_at, decided_at, picked_up_at, returned_at]
+  const samples = [
+    [4, "Marcus Chen", "marcus.chen@example.com", "Media Studies", "Student film project",
+     "-10 days", "-3 days", "picked_up", null, "-12 days", "-11 days", "-10 days", null],
+    [2, "Katarina Novak", "katarina.novak@example.com", "Business", "Panel discussion",
+     "+3 days", "+4 days", "approved", null, "-2 days", "-1 days", null, null],
+    [2, "Sofia Lindqvist", "sofia.lindqvist@example.com", "Nursing", "Skills fair",
+     "+4 days", "+5 days", "pending", null, "-1 days", null, null, null],
+    [1, "Tunde Okafor", "tunde.okafor@example.com", "Business", "Guest lecture",
+     "+2 days", "+2 days", "pending", null, "-1 days", null, null, null],
+    [6, "Ravi Patel", "ravi.patel@example.com", "Engineering Technology", "New hire onboarding week",
+     "+7 days", "+11 days", "denied", "All carts already out that week", "-3 days", "-2 days", null, null],
+    [3, "Amara Beaulieu", "amara.beaulieu@example.com", "Student Services", "Club fair",
+     "-6 days", "-6 days", "returned", null, "-9 days", "-8 days", "-6 days", "-5 days"]
+  ];
+
+  for (const sample of samples) {
+    const trackingCode = randomUUID().slice(0, 8).toUpperCase();
+    await db.run(
+      `INSERT INTO loan_requests
+         (tracking_code, equipment_id, requester_name, requester_email, department, purpose,
+          needed_from, needed_until, status, decision_reason,
+          created_at, decided_at, picked_up_at, returned_at)
+       VALUES (?, ?, ?, ?, ?, ?,
+               date('now', 'localtime', ?), date('now', 'localtime', ?), ?, ?,
+               datetime('now', 'localtime', ?), datetime('now', 'localtime', ?),
+               datetime('now', 'localtime', ?), datetime('now', 'localtime', ?))`,
+      [trackingCode, ...sample]
+    );
+    console.log(`Sample request ${trackingCode}: ${sample[1]} (${sample[7]})`);
   }
 
   console.log("Database created: loans.db");

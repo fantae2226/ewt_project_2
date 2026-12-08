@@ -95,3 +95,23 @@ Review:   Approved the search page and the JOIN. Approved the history dates afte
           the explanation. Fixed the import to next/navigation. Tested submitting a
           request, following the confirmation link, searching a lowercase code, and
           visiting an invalid code; all worked as expected.
+
+
+--- Entry 8 | Dec 7 | Coordinator page: extensions beyond server_actions_demo ---
+Prompt:   Asked Claude to justify additions to the Coordinator page beyond
+          server_actions_demo before building it. Asked whether LoanRequestWithItem
+          could be written as an interface, why other types use "type", and whether
+          an optional equipment_name field on LoanRequest would be simpler.
+Response: Deny requiring a reason (same id + formData shape as deletePost); a
+          conflict warning listing approved or picked-up bookings of the same item
+          with overlapping dates; an overdue loans section; a shared RequestDetails
+          component with typed props, used on the Coordinator and Depot pages.
+          Explained that "extends" builds an interface on another interface, that
+          "type" is needed for unions and Pick results, and that an optional
+          equipment_name field would stop TypeScript from catching non-joined rows
+          passed to RequestDetails.
+Review:   Approved all four extensions. Approved the overdue section because it
+          gives the Coordinator useful information for follow-up decisions, in line
+          with the brief. Rewrote LoanRequestWithItem using "extends" instead of "&",
+          and kept it separate from LoanRequest. Tested approving, denying with and
+          without a reason, and the conflict warning on overlapping requests.
