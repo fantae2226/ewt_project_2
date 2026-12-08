@@ -28,7 +28,7 @@ export default async function StatusPage({ params }: { params: Promise<{ code: s
             <h1>Request {request.tracking_code}</h1>
             <p>Item: {request.equipment_name}</p>
             <p>Dates: {request.needed_from} to {request.needed_until}</p>
-            <p>Status: <strong>{request.status}</strong></p>
+            <p>Status: <span className={`badge badge-${request.status}`}>{request.status.replace("_", " ")}</span></p>
             {request.decision_reason && <p>Reason: {request.decision_reason}</p>}
 
             <h2>History</h2>

@@ -38,51 +38,40 @@ export default async function DepotPage(){
         ORDER BY loan_requests.needed_until`
     );
 
-    return (
-        <div>
-        <h1>Depot</h1>
+        return (
+            <div>
+                <h1>Depot</h1>
 
-        <h2>Ready for Pickup</h2>
-        <table className={styles.requests_table}>
-            <thead>
-            <tr><th>Request</th><th>Pickup</th></tr>
-            </thead>
-            <tbody>
-            {
-                readyForPickup.map( request => (
-                <tr key={request.id}>
-                    <td><RequestDetails request={request} /></td>
-                    <td>
-                    <form action={markPickedUp.bind(null, request.id)}>
-                        <input type="submit" value="Mark picked up" />
-                    </form>
-                    </td>
-                </tr>
-                ))
-            }
-            </tbody>
-        </table>
+                <h2>Ready for Pickup</h2>
+                {readyForPickup.length == 0 && <p className={styles.empty}>Nothing waiting for pickup.</p>}
+                {
+                    readyForPickup.map( request => (
+                    <div key={request.id} className={styles.card}>
+                        <RequestDetails request={request} />
+                        <div className={styles.card_actions}>
+                            <form action={markPickedUp.bind(null, request.id)}>
+                                <input type="submit" value="Mark picked up" />
+                            </form>
+                        </div>
+                    </div>
+                    ))
+                }
 
-        <h2>Currently Out</h2>
-        <table className={styles.requests_table}>
-            <thead>
-            <tr><th>Request</th><th>Return</th></tr>
-            </thead>
-            <tbody>
-            {
-                currentlyOut.map( request => (
-                <tr key={request.id}>
-                    <td><RequestDetails request={request} /></td>
-                    <td>
-                    <form action={markReturned.bind(null, request.id)}>
-                        <input type="submit" value="Mark returned" />
-                    </form>
-                    </td>
-                </tr>
-                ))
-            }
-            </tbody>
-        </table>
-        </div>
-    );
+                <h2>Currently Out</h2>
+                {currentlyOut.length == 0 && <p className={styles.empty}>Nothing currently out.</p>}
+                {
+                    currentlyOut.map( request => (
+                    <div key={request.id} className={styles.card}>
+                        <RequestDetails request={request} />
+                        <div className={styles.card_actions}>
+                            <form action={markReturned.bind(null, request.id)}>
+                                <input type="submit" value="Mark returned" />
+                            </form>
+                        </div>
+                    </div>
+                    ))
+                }
+            </div>
+        );
+
 }

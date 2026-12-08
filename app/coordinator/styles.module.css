@@ -1,9 +1,46 @@
-.requests_table td, .requests_table th {
-  border: 1px solid black;
-  padding: 5px;
-  vertical-align: top;
+/* One box per request (Coordinator and Depot pages) */
+.card {
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--blue);
+  border-radius: 6px;
+  padding: 1rem;
+  margin-bottom: 1rem;
 }
 
-.requests_table {
-  border-collapse: collapse;
+/* Red edge for overdue loans */
+.card_overdue {
+  border-left-color: #c62828;
+}
+
+/* Yellow box for a scheduling conflict */
+.conflict {
+  background: #fff4d6;
+  color: #7a5a00;
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+  margin: 0.75rem 0 0;
+}
+
+/* Buttons along the bottom of a card */
+.card_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.card_actions form {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.overdue_text {
+  color: #c62828;
+  font-weight: 600;
+  margin: 0.5rem 0 0;
+}
+
+.empty {
+  color: #667085;
+  font-style: italic;
 }

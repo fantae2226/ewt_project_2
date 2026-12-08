@@ -7,7 +7,7 @@ export default function NavBar() {
   const { data: session, status } = useSession();
 
   return (
-    <nav style={{ padding: "1rem", borderBottom: "1px solid #ccc", textAlign: "center" }}>
+    <nav className="navbar" style={{ padding: "1rem", borderBottom: "1px solid #ccc", textAlign: "center" }}>
       <Link href="/">Home</Link>
       {" | "}
       <Link href="/equipment">Equipment</Link>

@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Campus AV & Equipment Loans
 
-## Getting Started
+A Next.js web application that replaces Mohawk College's spreadsheet-based equipment loan process. Requesters submit and track loan requests without an account. The Equipment Coordinator approves or denies them, and Depot Staff record pickups and returns.
 
-First, run the development server:
+## Setup
+
+Requires Node.js 20 or newer.
 
 ```bash
+npm install
+npm run setup
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+`npm run setup` creates `loans.db` and seeds it with:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- two staff accounts (below)
+- 8 pieces of equipment, based on the items in the original tracker spreadsheet
+- 6 sample loan requests covering every status, including one overdue loan and one request that conflicts with an approved booking. Their dates are relative to the day setup runs.
 
-## Learn More
+Running `npm run setup` again resets the database to this starting state.
 
-To learn more about Next.js, take a look at the following resources:
+The `.env` file is included with a placeholder `NEXTAUTH_SECRET` for local testing.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Test accounts
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Role | Email | Password |
+|---|---|---|
+| Coordinator | coordinator@test.com | password123 |
+| Depot Staff | depot@test.com | password123 |
 
-## Deploy on Vercel
+Requesters do not need an account.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Pages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Page | Who | Purpose |
+|---|---|---|
+| `/equipment` | Public | Equipment list (static, revalidated every 60 seconds) |
+| `/request` | Public | Submit a loan request; returns a tracking code |
+| `/status` and `/status/[code]` | Public | Look up a request's status and history by tracking code |
+| `/coordinator` | Coordinator | Approve or deny pending requests (with conflict warnings); view overdue loans |
+| `/coordinator/settings` | Coordinator | Turn the public equipment API on or off |
+| `/depot` | Depot Staff | Mark approved requests as picked up, and picked-up requests as returned |
+| `/login` | Staff | Staff login |
+
+## Request lifecycle
+
+`pending` → `approved` or `denied` (Coordinator) → `picked_up` → `returned` (Depot Staff)
+
+Overdue loans (picked up but past their end date) are calculated, not stored as a status.
+
+## Public API
+
+Read-only endpoints for a future integration (e.g. a lobby display or kiosk). They return a `503` error when the Coordinator has disabled the API.
+
+| Endpoint | Returns |
+|---|---|
+| `GET /api/equipment` | All equipment |
+| `GET /api/equipment/search?category=Audio` | Equipment in one category (AV, Audio, Computers, Furniture, Power, Video). Returns all equipment if no category is given. |
+
+## Built with
+
+Next.js 16 (App Router), TypeScript, SQLite (`sqlite` / `sqlite3`), NextAuth (credentials login with bcrypt).

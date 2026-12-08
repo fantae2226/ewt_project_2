@@ -146,3 +146,50 @@ Review:   Approved both new pieces. Chose to redirect to the home page after log
           (letting the NavBar show the role's link) and to commit .env with a
           placeholder secret. Tested logged-out access, a wrong password, depot vs
           coordinator access to each page, and approving as the coordinator.
+
+--- Entry 11 | Dec 8 | Equipment API, on/off switch, and category search refinement ---
+Prompt:   Asked Claude to justify additions beyond api_demo for the two read-only
+          endpoints and the Coordinator's on/off switch. After reviewing the
+          settings page, asked why it only linked to one category and requested a
+          way to choose any category so the filtering could be properly verified,
+          then asked Claude to explain the intent behind its original version.
+Response: GET /api/equipment (adapted from api_demo's employees route) and
+          GET /api/equipment/search?category= (adapted from the books route's
+          searchParams); a getSettings() helper and settings-table check in both
+          routes returning a 503 error when disabled; a Coordinator-only settings
+          page and server action to toggle it. Recommended exposing equipment
+          rather than requests, since the API has no login and requests contain
+          personal information. Its original settings page showed one example
+          category link, reasoning that the API's real consumer is an external
+          system that builds its own URLs. After my request, replaced it with a
+          dropdown of every category (SELECT DISTINCT) in a plain GET form that
+          opens the matching search URL in a new tab.
+Review:   Approved exposing equipment, two separate routes, exact category
+          filtering, and copying the demo's behaviour of returning everything when
+          no category is given. Pushed back on the single example link, since one
+          category couldn't show the filter worked for all of them; the dropdown
+          lets each category be checked. Tested both endpoints, every category in
+          the dropdown, disabling the API (both routes returned 503) and
+          re-enabling it, and that Depot Staff can't reach the settings page.
+
+--- Entry 12 | Dec 8 | Styling, card layout, and README ---
+Prompt:   Asked Claude to question me on the styling direction before building it.
+          Chose an institutional look with a blue accent, light polish rather than
+          a full redesign, and three extras: coloured status badges, a styled nav
+          bar, and styled forms and buttons. After seeing the result, asked to
+          switch the Coordinator and Depot pages from tables to cards. Also asked
+          for a project README.
+Response: Replaced the create-next-app globals.css with one shared stylesheet
+          (CSS variables for colours, a centred white content panel, a navy nav
+          bar, aligned form labels, blue buttons with green Approve and red Deny,
+          and status badges whose class names match the status values). Updated
+          the table CSS modules, wrapped pages in a container in layout.tsx, and
+          removed the unused page.module.css. Converted the Coordinator and Depot
+          tables into cards (conflicts as a yellow strip, overdue loans with a red
+          edge) and added a message for empty sections. Wrote a README with setup
+          steps, test accounts, pages, the request lifecycle, and the API
+          endpoints.
+Review:   Chose the styling direction and extras myself. Noticed the multi-line
+          request details looked cramped in the table cells and asked for cards
+          instead; kept the equipment page as a table since its rows are single
+          lines. \

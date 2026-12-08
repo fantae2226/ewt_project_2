@@ -25,7 +25,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <SessionWrapper>
           <NavBar />
-          {children}
+          <main className="container">{children}</main>
         </SessionWrapper>
       </body>
     </html>

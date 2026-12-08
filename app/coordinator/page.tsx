@@ -56,63 +56,50 @@ export default async function CoordinatorPage(){
         ORDER BY loan_requests.needed_until`
     );
 
-    return (
-        <div>
-        <h1>Coordinator</h1>
+        return (
+            <div>
+                <h1>Coordinator</h1>
 
-        <h2>Pending Requests</h2>
-        <table className={styles.requests_table}>
-            <thead>
-            <tr><th>Request</th><th>Conflicts</th><th>Approve</th><th>Deny</th></tr>
-            </thead>
-            <tbody>
-            {
-                pending.map( request => (
-                <tr key={request.id}>
-                    <td><RequestDetails request={request} /></td>
-                    <td>
-                    {
-                        conflicts[request.id].map( other => (
-                        <div key={other.id}>
-                            ⚠ Overlaps {other.tracking_code} ({other.status},
-                            {" "}{other.needed_from} to {other.needed_until})
+                <h2>Pending Requests</h2>
+                {pending.length == 0 && <p className={styles.empty}>No pending requests.</p>}
+                {
+                    pending.map( request => (
+                    <div key={request.id} className={styles.card}>
+                        <RequestDetails request={request} />
+
+                        {
+                            conflicts[request.id].map( other => (
+                            <p key={other.id} className={styles.conflict}>
+                                ⚠ Overlaps {other.tracking_code} ({other.status},
+                                {" "}{other.needed_from} to {other.needed_until})
+                            </p>
+                            ))
+                        }
+
+                        <div className={styles.card_actions}>
+                            <form action={approveRequest.bind(null, request.id)}>
+                                <input type="submit" value="Approve" className="btn-approve" />
+                            </form>
+                            <form action={denyRequest.bind(null, request.id)}>
+                                <input type="text" name="reason" placeholder="Reason for denying" required />
+                                <input type="submit" value="Deny" className="btn-deny" />
+                            </form>
                         </div>
-                        ))
-                    }
-                    </td>
-                    <td>
-                    <form action={approveRequest.bind(null, request.id)}>
-                        <input type="submit" value="Approve" />
-                    </form>
-                    </td>
-                    <td>
-                    <form action={denyRequest.bind(null, request.id)}>
-                        <input type="text" name="reason" placeholder="Reason" required />
-                        <input type="submit" value="Deny" />
-                    </form>
-                    </td>
-                </tr>
-                ))
-            }
-            </tbody>
-        </table>
+                    </div>
+                    ))
+                }
 
-        <h2>Overdue Loans</h2>
-        <table className={styles.requests_table}>
-            <thead>
-            <tr><th>Request</th><th>Was due</th></tr>
-            </thead>
-            <tbody>
-            {
-                overdue.map( request => (
-                <tr key={request.id}>
-                    <td><RequestDetails request={request} /></td>
-                    <td>{request.needed_until}</td>
-                </tr>
-                ))
-            }
-            </tbody>
-        </table>
-        </div>
-    );
+                <h2>Overdue Loans</h2>
+                {overdue.length == 0 && <p className={styles.empty}>No overdue loans.</p>}
+                {
+                    overdue.map( request => (
+                    <div key={request.id} className={`${styles.card} ${styles.card_overdue}`}>
+                        <RequestDetails request={request} />
+                        <p className={styles.overdue_text}>Was due {request.needed_until}</p>
+                    </div>
+                    ))
+                }
+            </div>
+            );
+
 }
