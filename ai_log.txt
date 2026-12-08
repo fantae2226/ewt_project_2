@@ -129,3 +129,20 @@ Response: Moving refreshPages into lib/refresh.ts so the Coordinator and Depot
 Review:   Approved both. Re-ran setup to confirm the samples load. Tested the full
           lifecycle: approved a request, marked it picked up and returned at the
           Depot, and confirmed all four dates on its status page.
+
+
+--- Entry 10 | Dec 8 | Login, roles, and TypeScript for NextAuth ---
+Prompt:   Asked Claude to justify additions beyond authdemo, then provided my week 13
+          in-class solution so role handling could be adapted from it instead.
+Response: Re-sorted the extensions against the week 13 solution: role-in-session
+          callbacks, the role-based page guard, and the NavBar with logout were
+          already covered there. Remaining new pieces: a next-auth.d.ts declaration
+          so TypeScript recognizes session.user.role, and a requireRole helper that
+          checks the role inside each server action, since a server action can be
+          called directly even if its button is hidden. Found the build needed
+          @types/bcrypt, and that bcrypt works under Turbopack on Next 16.5 without
+          the --webpack flag the class demos use.
+Review:   Approved both new pieces. Chose to redirect to the home page after login
+          (letting the NavBar show the role's link) and to commit .env with a
+          placeholder secret. Tested logged-out access, a wrong password, depot vs
+          coordinator access to each page, and approving as the coordinator.

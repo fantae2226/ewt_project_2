@@ -20,6 +20,8 @@ export default function NavBar() {
         <>
           <Link href="/coordinator">Coordinator</Link>
           {" | "}
+          <Link href="/coordinator/settings">Settings</Link>
+          {" | "}
         </>
       )}
       {status === "authenticated" && session.user.role === "depot" && (
