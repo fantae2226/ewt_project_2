@@ -24,3 +24,10 @@ export interface Equipment {
   category: string;
   description: string | null;
 }
+
+
+// The fields a requester fills in on the form. Everything else (id, tracking_code,
+// status, timestamps) is set by the server or the database.
+export type NewLoanRequest = Pick<LoanRequest,
+  "equipment_id" | "requester_name" | "requester_email" | "department" |
+  "purpose" | "needed_from" | "needed_until">;
