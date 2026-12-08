@@ -48,3 +48,14 @@ Response: Explained that the lookup reuses the [id] dynamic route pattern from
 Review:   Confirmed the tracking code version still uses the same [id] folder
           structure as the class examples. Approved random tracking codes and
           pre-building the 20 most recent requests.
+
+--- Entry 5 | Dec 7 | Bug: cacheComponents blocking time-based revalidation ---
+Prompt:   Build failed with "Route segment config 'revalidate' is not compatible
+          with nextConfig.cacheComponents."
+Response: Claude traced it to next.config.ts, where create-next-app had enabled
+          cacheComponents and partialPrefetching by default. These replace the
+          export const revalidate caching model used in the course demos, so
+          Claude recommended removing both settings rather than switching to the
+          newer 'use cache' API that wasn't covered in class.
+Review:   Removed both settings from next.config.ts. Confirmed the equipment page builds
+          and loads
