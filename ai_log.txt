@@ -1,19 +1,50 @@
 AI LOG — Project #2: Campus AV & Equipment Loans
 Tool: Claude (Anthropic), via claude.ai
 
---- Entry 1 | Dec 7 | Planning ---
+--- Entry 1 | Dec 7 | Planning and project walkthrough ---
 Prompt:   Provided the project brief, procedure doc, tracker spreadsheet, and 9 course
           demos. Asked for help organizing the build steps, adapting course demos
-          rather than writing code from scratch.
+          rather than writing code from scratch, and a walkthrough of the app's flow.
 Response: Requirement-to-demo mapping, draft data model (single status flow,
           timestamps instead of Y/N columns, tracking code, decision reason),
-          and a build schedule.
-Review:   Read through the data model against the spreadsheet. Asked for clarification
-          on recurring bookings and decided to leave them out of scope. Settled on
-          logging per feature/bug instead of per message.
+          a build schedule, and a diagram of the request lifecycle by role.
+Review:   Checked the plan against my own understanding of the project. Decided
+          recurring bookings weren't necessary; the other proposed features aligned
+          with my plan.
 
 --- Entry 2 | Dec 7 | Project setup ---
 Prompt:   Asked for create-next-app setup matching the course demos.
-Response: create-next-app command (TypeScript, App Router, no Tailwind) and dependencies.
-Review:   npm rejects capital letters, so I named the project iot_project_2.
-          Confirmed the dev server runs.
+Response: create-next-app command (TypeScript, App Router, no Tailwind) and the
+          dependencies to install.
+Review:   Dev server ran as expected. I accidentally named the project for the wrong
+          course (IoT instead of EWT), so I renamed it to ewt_project_2 on GitHub,
+          locally, and in package.json.
+
+
+--- Entry 3 | Dec 7 | Database schema and LoanRequest type ---
+Prompt:   Asked to merge api_demo/dbsetup.js and authdemo/initdb.js into one setup
+          script for my four tables, plus a shared openDB() helper and the
+          LoanRequest type.
+Response: setup.js with equipment, users, loan_requests and settings tables, CHECK
+          constraints for statuses and roles, bcrypt-hashed coordinator + depot test
+          accounts, and 8 equipment items from the tracker spreadsheet; lib/db.ts
+          (openDB from authdemo); lib/types.ts with LoanRequest, Equipment, and a
+          LoanStatus union type.
+Review:   Ran npm run setup and confirmed it created the database and printed the
+          test account logins without errors.
+
+--- Entry 4 | Dec 7 | Status lookup + API toggle: explanation and design decisions ---
+Prompt:   Asked how the public status lookup page and the Coordinator's API on/off
+          switch should work, which parts come from class examples, and to justify
+          anything not in the examples against the requirements and existing code.
+Response: Explained that the lookup reuses the [id] dynamic route pattern from
+          ssg_demo/routing_demo and await params from api_demo, and that the API
+          check comes from the brief's getSettings() hint. Identified three new
+          pieces with justification: random tracking codes (ids are sequential and
+          would expose other requesters' details), LIMIT 20 in generateStaticParams
+          (ssg_demo's build-all approach also meets the requirement), and a one-row
+          settings table (an in-memory variable resets and .env can't be changed
+          from inside the app).
+Review:   Confirmed the tracking code version still uses the same [id] folder
+          structure as the class examples. Approved random tracking codes and
+          pre-building the 20 most recent requests.
