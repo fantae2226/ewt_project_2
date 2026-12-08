@@ -50,7 +50,7 @@ async function setup()
       status TEXT NOT NULL DEFAULT 'pending'
         CHECK (status IN ('pending', 'approved', 'denied', 'picked_up', 'returned')),
       decision_reason TEXT,
-      created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+      created_at TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
       decided_at TEXT,
       picked_up_at TEXT,
       returned_at TEXT

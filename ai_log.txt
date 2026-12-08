@@ -59,3 +59,22 @@ Response: Claude traced it to next.config.ts, where create-next-app had enabled
           newer 'use cache' API that wasn't covered in class.
 Review:   Removed both settings from next.config.ts. Confirmed the equipment page builds
           and loads
+
+
+--- Entry 6 | Dec 7 | Request form: extensions beyond client_component_demo ---
+Prompt:   Asked Claude to justify each addition beyond client_component_demo against
+          the requirements before building the request form, including a detailed
+          explanation of Pick and why submitRequest couldn't take LoanRequest directly.
+          Asked whether the proposed validation checks were required by the brief, and
+          for explanations of the date comparison and the conditional JSX blocks.
+Response: Typed props (RequestFormProps) passing the equipment list to the form;
+          NewLoanRequest built with Pick<LoanRequest, ...> so form fields stay defined
+          once; the server action generating a random tracking code and returning it
+          for a confirmation message. Explained the brief only requires at least 5
+          checks, not specific ones, and that a proposed 14-day maximum contradicted an
+          approved 16-day loan in the spreadsheet.
+Review:   Approved the typed props, Pick, and the tracking code confirmation. Went with
+          5 checks (required fields, email format, end before start, start in the
+          past, purpose length) and decided against a loan-length limit, since long
+          loans are a Coordinator judgment call. Tested that each error message
+          appears as intended.
