@@ -1,11 +1,11 @@
 import { openDB } from "@/lib/db";
-import { LoanRequest } from "@/lib/types";
+import { LoanRequestWithItem } from "@/lib/types";
 
 export default async function StatusPage({ params }: { params: Promise<{ code: string }> }){
     const { code } = await params;
 
     const db = await openDB();
-    const request: (LoanRequest & { equipment_name: string }) | undefined = await db.get(
+    const request: LoanRequestWithItem | undefined = await db.get(
         `SELECT loan_requests.*, equipment.name AS equipment_name
         FROM loan_requests
         JOIN equipment ON equipment.id = loan_requests.equipment_id

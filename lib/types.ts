@@ -31,3 +31,8 @@ export interface Equipment {
 export type NewLoanRequest = Pick<LoanRequest,
   "equipment_id" | "requester_name" | "requester_email" | "department" |
   "purpose" | "needed_from" | "needed_until">;
+
+//loan request and the name of its equipment
+export interface LoanRequestWithItem extends LoanRequest {
+    equipment_name: string;
+}

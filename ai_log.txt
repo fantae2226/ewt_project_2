@@ -78,3 +78,20 @@ Review:   Approved the typed props, Pick, and the tracking code confirmation. We
           past, purpose length) and decided against a loan-length limit, since long
           loans are a Coordinator judgment call. Tested that each error message
           appears as intended.
+
+--- Entry 7 | Dec 7 | Status lookup: extensions and router bug ---
+Prompt:   Asked Claude to justify additions to the status lookup beyond ssg_demo,
+          with more detail on showing step dates. Reported a "NextRouter was not
+          mounted" runtime error on the /status search page.
+Response: A /status search page using the useRouter pattern from authdemo's login
+          page; a SQL JOIN so the page shows the equipment name instead of its id;
+          a history section showing when the request was submitted, decided,
+          picked up and returned, addressing the procedure doc's limitation that
+          requesters can't confirm a return was recorded. Flagged that SQLite's
+          CURRENT_TIMESTAMP stores UTC, and changed setup.js to store local time.
+          Traced the router error to useRouter being auto-imported from next/router
+          (Pages Router) instead of next/navigation (App Router).
+Review:   Approved the search page and the JOIN. Approved the history dates after
+          the explanation. Fixed the import to next/navigation. Tested submitting a
+          request, following the confirmation link, searching a lowercase code, and
+          visiting an invalid code; all worked as expected.
